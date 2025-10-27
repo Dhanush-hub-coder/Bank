@@ -1,0 +1,71 @@
+
+
+import java.util.Scanner;
+
+public class   {
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		System.out.println("enter your name:");
+		String custname = sc.nextLine();
+		System.out.println("enter the customer id:");
+		String custid = sc.nextLine();
+		Account acc = new Account(custname, custid);
+
+		System.out.println("---------------------------");
+		System.out.println("welcome " + acc.Username + "!");
+		System.out.println("---------------------------");
+		System.out.println("your id:" + acc.Userid);
+		System.out.println("---------------------------");
+		System.out.println("select any option to proceed");
+		System.out.println();
+		System.out.println("A.check balance");
+		System.out.println("B.deposit");
+		System.out.println("C.withdraw");
+
+		System.out.println("D.previous transaction");
+		System.out.println("E.Intrest");
+		System.out.println("f.exit");
+		char option;
+		boolean flag = true;
+		while (flag) {
+			System.out.println("enter choice:");
+			option = sc.next().charAt(0);
+			switch (option) {
+			case 'A':
+				System.out.println("Account Balance=$" + acc.balance);
+				break;
+			case 'B':
+				System.out.println("enter the amount to deposit:");
+				int depoamt = sc.nextInt();
+				acc.deposit(depoamt);
+
+			case 'C':
+
+				System.out.println("enter the amount to be withdraw");
+				int withdraw = sc.nextInt();
+				acc.withdraw(withdraw);
+				break;
+
+			case 'D':
+				acc.getpretra();
+				break;
+
+			case 'E':
+				System.out.println("enter the year for which to calculate Intrest:");
+				int year = sc.nextInt();
+				acc.calcin(year);
+				break;
+			case 'F':
+				System.out.println("thanking for banking with us:");
+				sc.close();
+				flag = false;
+				break;
+			default:
+				System.out.println("error: invalid option");
+				break;
+			}
+		}
+
+	}
+
+}
